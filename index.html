@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -590,8 +591,6 @@
             transform: scale(1.055);
         }
 
-        /* POSICIONAMENTO DAS SETE FOTOS */
-
         .space-photo-main {
             grid-column: 1;
             grid-row: 1 / 3;
@@ -627,8 +626,6 @@
             grid-row: 3;
         }
 
-        /* LEGENDAS */
-
         .space-photo figcaption {
             position: absolute;
             z-index: 2;
@@ -648,8 +645,6 @@
             font-size: .75rem;
             letter-spacing: .1em;
         }
-
-        /* RODAPÉ DA GALERIA */
 
         .space-footer {
             display: flex;
@@ -847,25 +842,186 @@
            WHATSAPP FLUTUANTE
         ========================================= */
 
+/* =========================================
+   WHATSAPP FLUTUANTE COM EFEITO PULSANTE
+========================================= */
+
+        /* =========================================
+        WHATSAPP FLUTUANTE - PULSO VERDE E AZUL
+        ========================================= */
+
         .float-whats {
             position: fixed;
             right: 20px;
             bottom: 20px;
             z-index: 900;
+
             width: 58px;
             height: 58px;
+
             border-radius: 50%;
             background: #20bd69;
             color: #fff;
+
             display: grid;
             place-items: center;
+
             font-size: 1.8rem;
+
             box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+
+            animation: whatsappPulse 2s infinite;
+        }
+
+        /* BOLINHA AZUL NO CENTRO */
+
+        .float-whats::before {
+            content: "";
+            position: absolute;
+
+            width: 18px;
+            height: 18px;
+
+            background: #621072;
+            border-radius: 50%;
+
+            z-index: -1;
+
+            animation: bluePulse 1.5s ease-in-out infinite;
+        }
+
+        /* PULSAÇÃO DO BOTÃO VERDE */
+
+        @keyframes whatsappPulse {
+
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(171, 35, 224, 0.6);
+            }
+
+            50% {
+                transform: scale(1.08);
+                box-shadow: 0 0 0 12px rgba(32, 189, 105, 0);
+            }
+
+        }
+
+        /* PULSAÇÃO DA BOLINHA AZUL */
+
+        @keyframes bluePulse {
+
+            0%, 100% {
+                transform: scale(.65);
+                opacity: .65;
+            }
+
+            50% {
+                transform: scale(1.8);
+                opacity: 1;
+            }
+
         }
 
         .float-whats:hover {
             color: #fff;
-            transform: translateY(-3px);
+            transform: scale(1.12);
+        }
+
+        /* RESPEITA USUÁRIOS QUE REDUZEM ANIMAÇÕES */
+
+        @media (prefers-reduced-motion: reduce) {
+            .float-whats,
+            .float-whats::before {
+                animation: none;
+            }
+        }
+        /* ANIMAÇÃO PULSANTE */
+
+        @keyframes whatsappPulse {
+
+            0% {
+                transform: scale(1);
+                box-shadow:
+                    0 0 0 0 rgba(32, 189, 105, .65),
+                    0 8px 25px rgba(0, 0, 0, .2);
+            }
+
+            50% {
+                transform: scale(1.10);
+                box-shadow:
+                    0 0 0 12px rgba(32, 189, 105, 0),
+                    0 8px 30px rgba(0, 0, 0, .2);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow:
+                    0 0 0 0 rgba(32, 189, 105, 0),
+                    0 8px 25px rgba(0, 0, 0, .2);
+            }
+
+        }
+        /* =========================================
+           NOVOS BOTÕES FLUTUANTES
+           EBOOK + AGENDA DA CLÍNICA
+        ========================================= */
+
+        .float-shortcuts {
+            position: fixed;
+            right: 20px;
+            bottom: 95px;
+            z-index: 899;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .float-shortcut {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 175px;
+            padding: 13px 17px;
+            border-radius: 30px;
+            font-size: .92rem;
+            font-weight: 800;
+            box-shadow: 0 7px 22px rgba(0, 0, 0, .18);
+            transition: all .25s ease;
+        }
+
+        .float-shortcut:hover {
+            transform: translateY(-4px);
+        }
+
+        /* BOTÃO EBOOK */
+
+        .float-ebook {
+            background: #fff;
+            color: var(--purple);
+            border: 2px solid #e7c0e7;
+        }
+
+        .float-ebook:hover {
+            background: #f7eafa;
+            color: var(--purple);
+        }
+
+        /* BOTÃO AGENDA */
+
+        .float-agenda {
+            background: var(--purple);
+            color: #fff;
+            border: 2px solid var(--purple);
+        }
+
+        .float-agenda:hover {
+            background: #a84bb9;
+            color: #fff;
+        }
+
+        .float-shortcut i {
+            font-size: 1.25rem;
         }
 
         /* =========================================
@@ -884,7 +1040,7 @@
             }
 
             .nav-links a {
-                font-size: .105rem;
+                font-size: 1rem;
             }
 
             .brand-logo-left img {
@@ -1105,6 +1261,27 @@
                 height: 280px;
             }
 
+            /* BOTÕES FLUTUANTES NO CELULAR */
+
+            .float-shortcuts {
+                right: 12px;
+                bottom: 88px;
+                gap: 9px;
+            }
+
+            .float-shortcut {
+                min-width: 155px;
+                padding: 11px 13px;
+                font-size: .82rem;
+            }
+
+            .float-whats {
+                right: 14px;
+                bottom: 15px;
+                width: 53px;
+                height: 53px;
+            }
+
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1134,7 +1311,6 @@
         .texto-branco a {
             color: #fff !important;
         }
-        
 
     </style>
 
@@ -1180,7 +1356,6 @@
 
             <a href="#avaliacoes">Avaliações</a>
 
-            <!-- NOVO BOTÃO NOSSO ESPAÇO -->
             <a href="#espaco">Nosso Espaço</a>
 
             <a href="#equipe">Equipe</a>
@@ -1189,8 +1364,10 @@
 
             <a href="#contato">Contato</a>
 
+            <!-- AGENDA: SISTEMA DA CLÍNICA -->
+
             <a class="nav-cta"
-               href="https://wa.me/554130936985"
+               href="https://clinicaneurodivertir.com.br/"
                target="_blank"
                rel="noopener">
                 Agende aqui
@@ -1241,8 +1418,10 @@
 
                 <div class="actions">
 
+                    <!-- AGENDA: SISTEMA DA CLÍNICA -->
+
                     <a class="btn-main"
-                       href="https://wa.me/554130936985"
+                       href="https://clinicaneurodivertir.com.br/"
                        target="_blank"
                        rel="noopener">
                         Agendar atendimento&nbsp; →
@@ -1252,7 +1431,6 @@
                         Conheça nossa equipe
                     </a>
 
-                    <!-- NOVO BOTÃO DE ACESSO AO ESPAÇO -->
                     <a class="btn-ghost" href="#espaco">
                         Conheça nosso espaço&nbsp; ↓
                     </a>
@@ -1268,9 +1446,9 @@
 
                 <h3 style="color: #fff;">NeuroDivertir</h3>
 
-                    <h4 style="color: #fff;">
-                        Responsável técnica: Neuropsicóloga Ana Weiss
-                    </h4>
+                <h4 style="color: #fff;">
+                    Responsável técnica: Neuropsicóloga Ana Weiss
+                </h4>
 
             </aside>
 
@@ -1650,7 +1828,7 @@
                     </p>
                 </div>
 
-                <a href="https://wa.me/554130936985"
+                <a href="https://clinicaneurodivertir.com.br/"
                    target="_blank"
                    rel="noopener"
                    class="space-contact">
@@ -1782,10 +1960,21 @@
                         Instagram @clinica_neurodivertir
                     </a>
 
+                    <!-- EBOOK COM DOWNLOAD -->
+
                     <a href="https://neurodivertir.com.br/ebook/Ebook%20-%20NeuroDivertir.pdf"
+                       download="Ebook-NeuroDivertir.pdf">
+                        <i class="fas fa-book-open"></i>
+                        Baixar nosso eBook
+                    </a>
+
+                    <!-- AGENDA DA CLÍNICA -->
+
+                    <a href="https://clinicaneurodivertir.com.br/"
                        target="_blank"
                        rel="noopener">
-                        Conheça nosso e-book ↗
+                        <i class="fas fa-calendar-alt"></i>
+                        Acessar agenda da clínica
                     </a>
 
                 </div>
@@ -1862,6 +2051,42 @@
 </footer>
 
 <!-- =========================================
+     BOTÕES FLUTUANTES
+     EBOOK + AGENDA
+========================================= -->
+
+<div class="float-shortcuts">
+
+    <!-- DOWNLOAD DO EBOOK -->
+
+    <a class="float-shortcut float-ebook"
+       href="https://neurodivertir.com.br/ebook/Ebook%20-%20NeuroDivertir.pdf"
+       download="Ebook-NeuroDivertir.pdf"
+       aria-label="Baixar eBook NeuroDivertir">
+
+        <i class="fas fa-book-open"></i>
+
+        <span>Baixar eBook</span>
+
+    </a>
+
+    <!-- ACESSO AO SISTEMA DE AGENDA -->
+
+    <a class="float-shortcut float-agenda"
+       href="https://clinicaneurodivertir.com.br/"
+       target="_blank"
+       rel="noopener"
+       aria-label="Acessar agenda da clínica">
+
+        <i class="fas fa-calendar-alt"></i>
+
+        <span>Agenda da clínica</span>
+
+    </a>
+
+</div>
+
+<!-- =========================================
      WHATSAPP FLUTUANTE
 ========================================= -->
 
@@ -1870,7 +2095,9 @@
    target="_blank"
    rel="noopener"
    aria-label="Fale com a NeuroDivertir pelo WhatsApp">
-    ◉
+
+    <i class="fab fa-whatsapp"></i>
+
 </a>
 
 <!-- =========================================
