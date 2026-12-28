@@ -1,485 +1,655 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Equipe - NeuroDivertir</title>
-    
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        /* Cabeçalho com fundo e estilo moderno */
-        header {
-            background: linear-gradient(135deg, #a702e9, #b71dc5, #a702e9);
-            padding: 50px 0;
-            color: white;
-            text-align: center;
-            border-bottom: 4px solid #830394;
-        }
-
-        
-        header h1 {
-            font-size: 36px;
-            font-weight: bold;
-        }
-
-        header p {
-            font-size: 18px;
-        }
-
-        /* Estilo dos cards de profissionais */
-        .profile-wrapper {
-            position: relative;
-            display: inline-block;
-            padding: 5px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, #e7944c, #830394);
-            background-size: 300% 300%;
-            animation: gradientBorder 5s linear infinite;
-            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease-in-out;
-        }
-
-        .profile-wrapper:hover {
-            transform: scale(1.05);
-        }
-
-        .profile-img {
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 5px solid white;
-            cursor: pointer;
-            display: block;
-            transition: transform 0.3s ease;
-        }
-
-        .profile-img:hover {
-            transform: scale(1.1);
-        }
-
-        /* Responsividade */
-        @media (max-width: 767px) {
-            .profile-wrapper {
-                padding: 10px;
-            }
-
-            .profile-img {
-                width: 120px;
-                height: 120px;
-            }
-
-            header h1 {
-                font-size: 28px;
-            }
-
-            header p {
-                font-size: 16px;
-            }
-        }
-
-        /* Modificar o estilo para o contêiner da imagem */
-        .modal-body {
-            position: relative; /* Para permitir o posicionamento absoluto dos botões de zoom */
-        }
-        .modal-body img {
-        display: block; /* Garante que a imagem seja tratada como um bloco */
-        margin: 0 auto; /* Centraliza horizontalmente */
-        max-width: 100%; /* Garante que a imagem não ultrapasse o tamanho do modal */
-        height: auto; /* Mantém a proporção da imagem */
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Nossa equipe | NeuroDivertir
+  </title>
+  <meta content="Conhe&ccedil;a os profissionais da NeuroDivertir. Veja as forma&ccedil;&otilde;es e entre em contato para agendar atendimento." name="description"/>
+  <meta content="#830394" name="theme-color"/>
+  <link href="https://neurodivertir.com.br/profissionais.html" rel="canonical"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root {
+    --purple:#830394;
+    --lilac:#ac5acd;
+    --orange:#e7944c;
+    --aqua:#29cbd6;
+    --ink:#30243a;
+    --muted:#716879;
+    --soft:#fbf7fd;
+    --line:#eee5f1;
+}
+* {
+    box-sizing:border-box;
+}
+body {
+    margin:0;
+    background:var(--soft);
+    color:var(--ink);
+    font-family:'DM Sans',sans-serif;
+}
+.team-nav {
+    background:#fff;
+    border-bottom:1px solid var(--line);
+}
+.team-nav-inner {
+    max-width:1160px;
+    margin:auto;
+    padding:10px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.logos {
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+.logos img {
+    height:52px;
+    width:auto;
+    object-fit:contain;
+}
+.backlink {
+    color:var(--purple);
+    font-weight:700;
+    text-decoration:none;
+}
+.team-hero {
+    background:linear-gradient(115deg,rgba(189, 129, 209, 0.94),rgba(131,3,148,.82)),url('images/slider/Clinica.jpeg') center/cover;
+    color:#fff;
+    text-align:center;
+    padding:65px 20px;
+}
+.team-hero .logos {
+    justify-content:center;
+    margin-bottom:18px;
+}
+.team-hero .logos img {
+    height:65px;
+    filter:drop-shadow(0 4px 10px #0002);
+}
+.team-hero h1 {
+    font:800 clamp(2rem,4vw,3rem) Manrope;
+    margin:0 0 12px;
+}
+.team-hero p {
+    max-width:650px;
+    margin:auto;
+    color:#f3e8f6;
+    font-size:1.05rem;
+}
+.team-wrap {
+    max-width:1160px;
+    margin:auto;
+    padding:55px 22px 80px;
+}
+.team-intro {
+    text-align:center;
+    color:var(--muted);
+    max-width:700px;
+    margin:0 auto 34px;
+}
+.people-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:22px;
+}
+.person-card {
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:24px 16px;
+    box-shadow:0 12px 35px rgba(66,24,82,.07);
+    transition:.2s;
+    text-align:center;
+}
+.person-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 18px 45px rgba(66,24,82,.13);
+}
+.person-open {
+    border:0;
+    background:transparent;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    cursor:pointer;
+}
+.person-photo {
+    padding:5px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--orange),var(--purple),var(--aqua));
+    display:block;
+    margin-bottom:17px;
+}
+.person-photo img {
+    display:block;
+    width:142px;
+    height:142px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #fff;
+}
+.person-name {
+    font:700 1.08rem Manrope;
+    color:var(--purple);
+    margin-bottom:7px;
+}
+.person-link {
+    font-size:.9rem;
+    color:var(--muted);
+}
+.person-link b {
+    color:var(--orange);
+    margin-left:4px;
+}
+.modal-content {
+    border:0;
+    border-radius:20px;
+    overflow:hidden;
+}
+.modal-header {
+    background:#fbf6fd;
+    border-bottom:1px solid var(--line);
+}
+.modal-title {
+    font:700 1.35rem Manrope;
+    color:var(--purple);
+}
+.modal-subtitle {
+    color:var(--muted);
+    font-size:.9rem;
+    margin:3px 0 0;
+}
+.modal-body {
+    background:#f5f1f7;
+    text-align:center;
+    overflow:auto;
+}
+.curriculum {
+    max-width:100%;
+    height:auto;
+    transform:scale(1);
+    transform-origin:top center;
+    transition:transform .15s;
+}
+.btn-primary {
+    background:var(--purple);
+    border-color:var(--purple);
+}
+.btn-primary:hover {
+    background:#650272;
+    border-color:#650272;
+}
+.team-footer {
+    background:#a28bb1;
+    color:#e9ddec;
+    text-align:center;
+    padding:25px;
+}
+.team-footer a {
+    color:#f3b778;
+    text-decoration:none;
+}
+@media(max-width:900px) {
+    .people-grid {
+        grid-template-columns:repeat(3,1fr);
     }
+}
+@media(max-width:650px) {
+    .people-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:13px;
+    }
+    .person-card {
+        padding:18px 10px;
+    }
+    .person-photo img {
+        width:112px;
+        height:112px;
+    }
+    .logos img {
+        height:42px;
+    }
+}
+@media(max-width:390px) {
+    .people-grid {
+        grid-template-columns:1fr;
+    }
+    .person-photo img {
+        width:135px;
+        height:135px;
+    }
+}
+  </style>
+ </head>
+ <body>
 
-        /* Estilo para os botões de zoom */
-        .zoom-buttons {
-            position: absolute;
-            bottom: 20px; /* Ajuste a posição vertical dos botões */
-            left: 50%;
-            transform: translateX(-50%); /* Centraliza os botões horizontalmente */
-            margin-top: 15px; /* Distância entre a imagem e os botões */
-            text-align: center; /* Centraliza os botões */
-            z-index: 10; /* Garante que os botões fiquem sobre a imagem */
+  </div>
+  <header class="team-hero">
+   <div class="logos">
+    <img alt="NeuroDivertir" src="images/logoPsi.png"/>
+    <img alt="Celebrinho" src="images/logo2celebrinho2.png"/>
+   </div>
+   <h1>
+    Conhe&ccedil;a nossa equipe
+   </h1>
+   <p>
+    Profissionais especializados que fazem a diferen&ccedil;a aqui na NeuroDivertir. Clique em cada perfil para conhecer sua forma&ccedil;&atilde;o.
+   </p>
+  </header>
+  <main class="team-wrap">
+   <p class="team-intro">
+    Acreditamos em um cuidado constru&iacute;do com conhecimento, acolhimento e respeito &agrave;s singularidades. Consulte as forma&ccedil;&otilde;es profissionais e fale conosco para informa&ccedil;&otilde;es sobre os atendimentos.
+   </p>
+   <div class="people-grid">
+    <article class="person-card">
+     <button aria-label="Ver curr&iacute;culo de Ana" class="person-open" data-bs-target="#modal1" data-bs-toggle="modal" type="button">
+      <span class="person-photo">
+       <img alt="Foto de Ana" loading="lazy" src="img_profissionais/Ana.png"/>
+      </span>
+      <span class="person-name">
+       Ana
+      </span>
+      <span class="person-link">
+       Conhe&ccedil;a a forma&ccedil;&atilde;o
+       <b>
+        &nearrow;
+       </b>
+      </span>
+     </button>
+    </article>
+    <article class="person-card">
+     <button aria-label="Ver curr&iacute;culo de Bianca" class="person-open" data-bs-target="#modal10" data-bs-toggle="modal" type="button">
+      <span class="person-photo">
+       <img alt="Foto de Bianca" loading="lazy" src="img_profissionais/Bianca.jpeg"/>
+      </span>
+      <span class="person-name">
+       Bianca
+      </span>
+      <span class="person-link">
+       Conhe&ccedil;a a forma&ccedil;&atilde;o
+       <b>
+        &nearrow;
+       </b>
+      </span>
+     </button>
+    </article>
+    <article class="person-card">
+     <button aria-label="Ver curr&iacute;culo de Michele" class="person-open" data-bs-target="#modal4" data-bs-toggle="modal" type="button">
+      <span class="person-photo">
+       <img alt="Foto de Michele" loading="lazy" src="img_profissionais/Michele.jpeg"/>
+      </span>
+      <span class="person-name">
+       Michele
+      </span>
+      <span class="person-link">
+       Conhe&ccedil;a a forma&ccedil;&atilde;o
+       <b>
+        &nearrow;
+       </b>
+      </span>
+     </button>
+    </article>
+    <!-- <article class="person-card">
+     <button aria-label="Ver curr&iacute;culo de Amanda" class="person-open" data-bs-target="#modal7" data-bs-toggle="modal" type="button">
+      <span class="person-photo">
+       <img alt="Foto de Amanda" loading="lazy" src="img_profissionais/Amanda.jpg"/>
+      </span>
+      <span class="person-name">
+       Amanda
+      </span>
+      <span class="person-link">
+       Conhe&ccedil;a a forma&ccedil;&atilde;o
+       <b>
+        &nearrow;
+       </b>
+      </span>
+     </button>
+    </article>-->
+    <article class="person-card">
+     <button aria-label="Ver curr&iacute;culo de Graciele Pires" class="person-open" data-bs-target="#modal3" data-bs-toggle="modal" type="button">
+      <span class="person-photo">
+       <img alt="Foto de Graciele Pires" loading="lazy" src="img_profissionais/Graciele Pires.jpeg"/>
+      </span>
+      <span class="person-name">
+       Graciele Pires
+      </span>
+      <span class="person-link">
+       Conhe&ccedil;a a forma&ccedil;&atilde;o
+       <b>
+        &nearrow;
+       </b>
+      </span>
+     </button>
+    </article>
+    <article class="person-card">
+     <button aria-label="Ver curr&iacute;culo de Amanda Suriani" class="person-open" data-bs-target="#modal6" data-bs-toggle="modal" type="button">
+      <span class="person-photo">
+       <img alt="Foto de Amanda Suriani" loading="lazy" src="img_profissionais/Amanda Suriani.jpeg"/>
+      </span>
+      <span class="person-name">
+       Amanda Suriani
+      </span>
+      <span class="person-link">
+       Conhe&ccedil;a a forma&ccedil;&atilde;o
+       <b>
+        &nearrow;
+       </b>
+      </span>
+     </button>
+    </article>
+    <article class="person-card">
+     <button aria-label="Ver curr&iacute;culo de Tatiane Rosa da Silva" class="person-open" data-bs-target="#modal8" data-bs-toggle="modal" type="button">
+      <span class="person-photo">
+       <img alt="Foto de Tatiane Rosa da Silva" loading="lazy" src="img_profissionais/Tatiane Rosa da Silva.jpg"/>
+      </span>
+      <span class="person-name">
+       Tatiane Rosa da Silva
+      </span>
+      <span class="person-link">
+       Conhe&ccedil;a a forma&ccedil;&atilde;o
+       <b>
+        &nearrow;
+       </b>
+      </span>
+     </button>
+    </article>
+    <article class="person-card">
+     <button aria-label="Ver curr&iacute;culo de Debora" class="person-open" data-bs-target="#modal9" data-bs-toggle="modal" type="button">
+      <span class="person-photo">
+       <img alt="Foto de Debora" loading="lazy" src="img_profissionais/Debora.jpg"/>
+      </span>
+      <span class="person-name">
+       Debora
+      </span>
+      <span class="person-link">
+       Conhe&ccedil;a a forma&ccedil;&atilde;o
+       <b>
+        &nearrow;
+       </b>
+      </span>
+     </button>
+    </article>
+   </div>
+  </main>
+  <div aria-hidden="true" aria-labelledby="title-modal1" class="modal fade" id="modal1" tabindex="-1">
+   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+     <div class="modal-header">
+      <div>
+       <h2 class="modal-title" id="title-modal1">
+        Ana
+       </h2>
+       <p class="modal-subtitle">
+        Forma&ccedil;&atilde;o profissional
+       </p>
+      </div>
+      <button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <img alt="Curr&iacute;culo de Ana" class="curriculum" id="cv-modal1" loading="lazy" src="img_profissionais/cv/Ana 1e2.jpg"/>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal1',-0.1)" type="button">
+       &minus; Zoom
+      </button>
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal1',0.1)" type="button">
+       + Zoom
+      </button>
+      <a class="btn btn-primary" href="https://wa.me/554130936985" rel="noopener" target="_blank">
+       Agendar pelo WhatsApp
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div aria-hidden="true" aria-labelledby="title-modal10" class="modal fade" id="modal10" tabindex="-1">
+   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+     <div class="modal-header">
+      <div>
+       <h2 class="modal-title" id="title-modal10">
+        Bianca
+       </h2>
+       <p class="modal-subtitle">
+        Forma&ccedil;&atilde;o profissional
+       </p>
+      </div>
+      <button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <img alt="Curr&iacute;culo de Bianca" class="curriculum" id="cv-modal10" loading="lazy" src="img_profissionais/cv/Bianca.jpeg"/>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal10',-0.1)" type="button">
+       &minus; Zoom
+      </button>
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal10',0.1)" type="button">
+       + Zoom
+      </button>
+      <a class="btn btn-primary" href="https://wa.me/554130936985" rel="noopener" target="_blank">
+       Agendar pelo WhatsApp
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div aria-hidden="true" aria-labelledby="title-modal4" class="modal fade" id="modal4" tabindex="-1">
+   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+     <div class="modal-header">
+      <div>
+       <h2 class="modal-title" id="title-modal4">
+        Michele
+       </h2>
+       <p class="modal-subtitle">
+        Forma&ccedil;&atilde;o profissional
+       </p>
+      </div>
+      <button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <img alt="Curr&iacute;culo de Michele" class="curriculum" id="cv-modal4" loading="lazy" src="img_profissionais/cv/Michele.jpeg"/>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal4',-0.1)" type="button">
+       &minus; Zoom
+      </button>
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal4',0.1)" type="button">
+       + Zoom
+      </button>
+      <a class="btn btn-primary" href="https://wa.me/554130936985" rel="noopener" target="_blank">
+       Agendar pelo WhatsApp
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div aria-hidden="true" aria-labelledby="title-modal7" class="modal fade" id="modal7" tabindex="-1">
+   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+     <div class="modal-header">
+      <div>
+       <h2 class="modal-title" id="title-modal7">
+        Amanda
+       </h2>
+       <p class="modal-subtitle">
+        Forma&ccedil;&atilde;o profissional
+       </p>
+      </div>
+      <button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <img alt="Curr&iacute;culo de Amanda" class="curriculum" id="cv-modal7" loading="lazy" src="img_profissionais/cv/Amanda.jpg"/>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal7',-0.1)" type="button">
+       &minus; Zoom
+      </button>
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal7',0.1)" type="button">
+       + Zoom
+      </button>
+      <a class="btn btn-primary" href="https://wa.me/554130936985" rel="noopener" target="_blank">
+       Agendar pelo WhatsApp
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div aria-hidden="true" aria-labelledby="title-modal3" class="modal fade" id="modal3" tabindex="-1">
+   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+     <div class="modal-header">
+      <div>
+       <h2 class="modal-title" id="title-modal3">
+        Graciele Pires
+       </h2>
+       <p class="modal-subtitle">
+        Forma&ccedil;&atilde;o profissional
+       </p>
+      </div>
+      <button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <img alt="Curr&iacute;culo de Graciele Pires" class="curriculum" id="cv-modal3" loading="lazy" src="img_profissionais/cv/Graciele.jpeg"/>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal3',-0.1)" type="button">
+       &minus; Zoom
+      </button>
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal3',0.1)" type="button">
+       + Zoom
+      </button>
+      <a class="btn btn-primary" href="https://wa.me/554130936985" rel="noopener" target="_blank">
+       Agendar pelo WhatsApp
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div aria-hidden="true" aria-labelledby="title-modal6" class="modal fade" id="modal6" tabindex="-1">
+   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+     <div class="modal-header">
+      <div>
+       <h2 class="modal-title" id="title-modal6">
+        Amanda Suriani
+       </h2>
+       <p class="modal-subtitle">
+        Forma&ccedil;&atilde;o profissional
+       </p>
+      </div>
+      <button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <img alt="Curr&iacute;culo de Amanda Suriani" class="curriculum" id="cv-modal6" loading="lazy" src="img_profissionais/cv/Amanda S.jpeg"/>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal6',-0.1)" type="button">
+       &minus; Zoom
+      </button>
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal6',0.1)" type="button">
+       + Zoom
+      </button>
+      <a class="btn btn-primary" href="https://wa.me/554130936985" rel="noopener" target="_blank">
+       Agendar pelo WhatsApp
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div aria-hidden="true" aria-labelledby="title-modal8" class="modal fade" id="modal8" tabindex="-1">
+   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+     <div class="modal-header">
+      <div>
+       <h2 class="modal-title" id="title-modal8">
+        Tatiane Rosa da Silva
+       </h2>
+       <p class="modal-subtitle">
+        Forma&ccedil;&atilde;o profissional
+       </p>
+      </div>
+      <button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <img alt="Curr&iacute;culo de Tatiane Rosa da Silva" class="curriculum" id="cv-modal8" loading="lazy" src="img_profissionais/cv/Tatiane2.jpeg"/>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal8',-0.1)" type="button">
+       &minus; Zoom
+      </button>
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal8',0.1)" type="button">
+       + Zoom
+      </button>
+      <a class="btn btn-primary" href="https://wa.me/554130936985" rel="noopener" target="_blank">
+       Agendar pelo WhatsApp
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div aria-hidden="true" aria-labelledby="title-modal9" class="modal fade" id="modal9" tabindex="-1">
+   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+     <div class="modal-header">
+      <div>
+       <h2 class="modal-title" id="title-modal9">
+        Debora
+       </h2>
+       <p class="modal-subtitle">
+        Forma&ccedil;&atilde;o profissional
+       </p>
+      </div>
+      <button aria-label="Fechar" class="btn-close" data-bs-dismiss="modal" type="button">
+      </button>
+     </div>
+     <div class="modal-body">
+      <img alt="Curr&iacute;culo de Debora" class="curriculum" id="cv-modal9" loading="lazy" src="img_profissionais/cv/Debora.jpg"/>
+     </div>
+     <div class="modal-footer">
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal9',-0.1)" type="button">
+       &minus; Zoom
+      </button>
+      <button class="btn btn-outline-secondary" onclick="zoomCV('cv-modal9',0.1)" type="button">
+       + Zoom
+      </button>
+      <a class="btn btn-primary" href="https://wa.me/554130936985" rel="noopener" target="_blank">
+       Agendar pelo WhatsApp
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <footer class="team-footer">
+   &reg; NeuroDivertir &middot;
+   <a href="https://wa.me/554130936985" rel="noopener" target="_blank">
+    Agende pelo WhatsApp
+   </a>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   function zoomCV(id, delta) {
+            const el = document.getElementById(id);
+            let z = parseFloat(el.dataset.zoom || '1');
+            z = Math.min(2.5, Math.max(0.6, z + delta));
+            el.dataset.zoom = z;
+            el.style.transform = 'scale(' + z + ')';
         }
-
-        .zoom-buttons button {
-            margin: 0 10px; /* Adiciona espaçamento horizontal entre os botões */
-        }
-    </style>
-</head>
-
-<body>
-
-    <!-- Cabeçalho -->
-    <header>
-        <h1>Clique e Conheça Nossa Equipe</h1>
-        <p>Profissionais especializados que fazem a diferença aqui na NeuroDivertir</p>
-    </header>
-
-    <!-- Seção de Formações -->
-    <section id="formacoes" class="py-5" style="background-color: #f8f8f8;">
-        <div class="container">
-            <h2 class="text-center mb-5" style="font-size: 30px; font-weight: bold;"></h2>
-            <div class="row justify-content-center">
-                <!-- Profissional 1 -->
-                <div class="col-2 mb-4 d-flex justify-content-center">
-                    <div class="profile-wrapper">
-                        <img src="img_profissionais/Ana.png" class="profile-img" alt="Profissional 1" onclick="openModal('modal1')">
-                    </div>
-                    <!-- Modal -->
-                    <div id="modal1" class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <!-- Imagem do profissional dentro do modal -->
-                                    <img id="modalImg1" src="img_profissionais/Ana.png" class="profile-img mb-3" alt="Profissional 1">
-                                    <br>
-                                
-                                    <!-- Currículo 1 com botões de zoom -->
-                                    <img id="curriculo1" src="img_profissionais/cv/Ana 1e2.jpg" class="img-fluid rounded shadow" alt="Currículo Profissional 1">
-
-                                    <div class="zoom-buttons">
-                                        <button class="btn btn-secondary" onclick="zoomIn('curriculo1')">Zoom +</button>
-                                        <button class="btn btn-secondary" onclick="zoomOut('curriculo1')">Zoom -</button>
-                                        <a href="https://api.whatsapp.com/send/?phone=554130936985&text&type=phone_number&app_absent=0" class="btn btn-primary mt-3" target="_blank">Agendar</a>
-                                    </div>
-                                    <br>
-                                
-                                    
-                                </div>
-                                
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                                <!-- Profissional 10 (Bianca) -->
-                <div class="col-2 mb-4 d-flex justify-content-center">
-                    <div class="profile-wrapper">
-                        <img src="img_profissionais/Bianca.jpeg" class="profile-img" alt="Profissional 10" onclick="openModal('modal10')">
-                    </div>
-                    <div id="modal10" class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <img src="img_profissionais/Bianca.jpeg" class="profile-img mb-3" alt="Profissional 10">
-                                    <br>
-                                    <img id="curriculo10" src="img_profissionais/cv/Bianca.jpeg" class="img-fluid rounded shadow" alt="Currículo Profissional 10"><br>
-                                    <div class="zoom-buttons">
-                                        <button class="btn btn-secondary" onclick="zoomIn('curriculo10')">Zoom +</button>
-                                        <button class="btn btn-secondary" onclick="zoomOut('curriculo10')">Zoom -</button>
-                                        <a href="https://api.whatsapp.com/send/?phone=554130936985&text&type=phone_number&app_absent=0" class="btn btn-primary mt-3" target="_blank">Agendar</a>
-                                    </div>    
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            <!-- fim da row -->
-
-                <!-- Profissional 5 
-                <div class="col-2 mb-4 d-flex justify-content-center">
-                    <div class="profile-wrapper">
-                        <img src="img_profissionais/Tayna.jpeg" class="profile-img" alt="Profissional 5" onclick="openModal('modal5')">
-                    </div>
-                   
-                    <div id="modal5" class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                               
-                                    <img src="img_profissionais/Tayna.jpeg" class="profile-img mb-3" alt="Profissional 5">
-                                    <br>
-                                    <img id="curriculo5" src="img_profissionais/cv/Tayna.jpeg" class="img-fluid rounded shadow" alt="Currículo Profissional 4"><br>
-
-                                  
-                                    <div class="zoom-buttons">
-                                        <button class="btn btn-secondary" onclick="zoomIn('curriculo5')">Zoom +</button>
-                                        <button class="btn btn-secondary" onclick="zoomOut('curriculo5')">Zoom -</button>
-                                        <a href="https://wa.me/554130936985" class="btn btn-primary mt-3" target="_blank">Fale comigo</a>
-                                    </div>                                       
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>-->
-                                <!-- Profissional 4 -->
-                <div class="col-2 mb-4 d-flex justify-content-center">
-                    <div class="profile-wrapper">
-                        <img src="img_profissionais/Michele.jpeg" class="profile-img" alt="Profissional 4" onclick="openModal('modal4')">
-                    </div>
-                    <!-- Modal -->
-                    <div id="modal4" class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <!-- Imagem do profissional dentro do modal -->
-                                    <img src="img_profissionais/Michele.jpeg" class="profile-img mb-3" alt="Profissional 4">
-                                    <br>
-                                    <img id="curriculo4" src="img_profissionais/cv/Michele.jpeg" class="img-fluid rounded shadow" alt="Currículo Profissional 4"><br>
-                
-                                    <!-- Botões de zoom -->
-                                    <div class="zoom-buttons">
-                                        <button class="btn btn-secondary" onclick="zoomIn('curriculo4')">Zoom +</button>
-                                        <button class="btn btn-secondary" onclick="zoomOut('curriculo4')">Zoom -</button>
-                                        <a href="https://api.whatsapp.com/send/?phone=554130936985&text&type=phone_number&app_absent=0" class="btn btn-primary mt-3" target="_blank">Agendar</a>
-                                 </div>                                       
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Profissional 
-                <div class="col-2 mb-4 d-flex justify-content-center">
-                    <div class="profile-wrapper">
-                        <img src="img_profissionais/Franciele.jpeg" class="profile-img" alt="Profissional 2" onclick="openModal('modal2')">
-                    </div>
-                    
-                    <div id="modal2" class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                           
-                                    <img src="img_profissionais/Franciele.jpeg" class="profile-img mb-3" alt="Profissional 2">
-                                    <br>
-                                    <img id="curriculo2" src="img_profissionais/cv/Franciele.jpeg" class="img-fluid rounded shadow" alt="Currículo Profissional 2"><br>
-                        
-                                                               
-                                     <div class="zoom-buttons">
-                                         <button class="btn btn-secondary" onclick="zoomIn('curriculo2')">Zoom +</button>
-                                         <button class="btn btn-secondary" onclick="zoomOut('curriculo2')">Zoom -</button>
-                                         <a href="https://wa.me/554130936985" class="btn btn-primary mt-3" target="_blank">Fale comigo</a>
-                                    </div>    
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
-                                                     <!-- Profissional 7 -->
-                <div class="col-2 mb-4 d-flex justify-content-center">
-                    <div class="profile-wrapper">
-                        <img src="img_profissionais/Amanda.jpg" class="profile-img" alt="Profissional 7" onclick="openModal('modal7')">
-                    </div>
-                    <!-- Modal -->
-                    <div id="modal7" class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <!-- Imagem do profissional dentro do modal -->
-                                    <img src="img_profissionais/Amanda.jpg" class="profile-img mb-3" alt="Profissional 7">
-                                    <br>
-                                    <img id="curriculo7" src="img_profissionais/cv/Amanda.jpg" class="img-fluid rounded shadow" alt="Currículo Profissional 7"><br>
-
-                                    <!-- Botões de zoom -->
-                                    <div class="zoom-buttons">
-                                        <button class="btn btn-secondary" onclick="zoomIn('curriculo7')">Zoom +</button>
-                                        <button class="btn btn-secondary" onclick="zoomOut('curriculo7')">Zoom -</button>
-                                        <a href="https://api.whatsapp.com/send/?phone=554130936985&text&type=phone_number&app_absent=0" class="btn btn-primary mt-3" target="_blank">Agendar</a>
-                                    </div>                                       
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Profissional 3 -->
-                <div class="col-2 mb-4 d-flex justify-content-center">
-                    <div class="profile-wrapper">
-                        <img src="img_profissionais/Graciele Pires.jpeg" class="profile-img" alt="Profissional 3" onclick="openModal('modal3')">
-                    </div>
-                    <!-- Modal -->
-                    <div id="modal3" class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <!-- Imagem do profissional dentro do modal -->
-                                    <img src="img_profissionais/Graciele Pires.jpeg" class="profile-img mb-3" alt="Profissional 3">
-                                    <br>
-                                    <img id="curriculo3" src="img_profissionais/cv/Graciele.jpeg" class="img-fluid rounded shadow" alt="Currículo Profissional 3"><br>
-                                    
-                                    <!-- Botões de zoom -->
-                                    <div class="zoom-buttons">
-                                           <button class="btn btn-secondary" onclick="zoomIn('curriculo3')">Zoom +</button>
-                                           <button class="btn btn-secondary" onclick="zoomOut('curriculo3')">Zoom -</button>
-                                           <a href="https://api.whatsapp.com/send/?phone=554130936985&text&type=phone_number&app_absent=0" class="btn btn-primary mt-3" target="_blank">Agendar</a>
-                                    </div>     
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                
-                 <!-- Profissional 6  -->
-                <div class="col-2 mb-4 d-flex justify-content-center">
-                    <div class="profile-wrapper">
-                        <img src="img_profissionais/Amanda Suriani.jpeg" class="profile-img" alt="Profissional 6" onclick="openModal('modal6')">
-                    </div>
-         
-                    <div id="modal6" class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                           
-                                    <img src="img_profissionais/Amanda Suriani.jpeg" class="profile-img mb-3" alt="Profissional 6">
-                                    <br>
-                                    <img id="curriculo6" src="img_profissionais/cv/Amanda S.jpeg" class="img-fluid rounded shadow" alt="Currículo Profissional 6"><br>
-
-                                    <div class="zoom-buttons">
-                                        <button class="btn btn-secondary" onclick="zoomIn('curriculo6')">Zoom +</button>
-                                        <button class="btn btn-secondary" onclick="zoomOut('curriculo6')">Zoom -</button>
-                                        <a href="https://api.whatsapp.com/send/?phone=554130936985&text&type=phone_number&app_absent=0" class="btn btn-primary mt-3" target="_blank">Agendar</a>
-                                    </div>                                       
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>  
-                 <!-- Profissional 11 
-                <div class="col-2 mb-4 d-flex justify-content-center">
-                    <div class="profile-wrapper">
-                        <img src="img_profissionais/Graciele Pires.jpeg" class="profile-img" alt="Profissional 6" onclick="openModal('modal6')">
-                    </div>
-                    
-                    <div id="modal6" class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                
-                                    <img src="img_profissionais/Graciele Pires.jpeg" class="profile-img mb-3" alt="Profissional 11">
-                                    <br>
-                                    <img id="curriculo6" src="img_profissionais/cv/Graciele.jpeg" class="img-fluid rounded shadow" alt="Currículo Profissional 6"><br>
-
-                                 
-                                    <div class="zoom-buttons">
-                                        <button class="btn btn-secondary" onclick="zoomIn('curriculo6')">Zoom +</button>
-                                        <button class="btn btn-secondary" onclick="zoomOut('curriculo6')">Zoom -</button>
-                                        <a href="https://api.whatsapp.com/send/?phone=554130936985&text&type=phone_number&app_absent=0" class="btn btn-primary mt-3" target="_blank">Agendar</a>
-                                    </div>                                       
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
-
-
-                
-
-                                     <!-- Profissional 8 -->
-                <div class="col-2 mb-4 d-flex justify-content-center">
-                    <div class="profile-wrapper">
-                        <img src="img_profissionais/Tatiane Rosa Da Silva2.jpg" class="profile-img" alt="Profissional 8" onclick="openModal('modal8')">
-                    </div>
-                    <!-- Modal -->
-                    <div id="modal8" class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <!-- Imagem do profissional dentro do modal -->
-                                    <img src="img_profissionais/Tatiane Rosa Da Silva.jpg" class="profile-img mb-3" alt="Profissional 8">
-                                    <br>
-                                    <img id="curriculo8" src="img_profissionais/cv/Tatiane2.jpeg" class="img-fluid rounded shadow" alt="Currículo Profissional 8"><br>
-
-                                    <!-- Botões de zoom -->
-                                    <div class="zoom-buttons">
-                                        <button class="btn btn-secondary" onclick="zoomIn('curriculo8')">Zoom +</button>
-                                        <button class="btn btn-secondary" onclick="zoomOut('curriculo8')">Zoom -</button>
-                                        <a href="https://wa.me/554130936985" class="btn btn-primary mt-3" target="_blank">Fale comigo</a>
-                                    </div>                                       
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Profissional 9 -->
-                <div class="col-2 mb-4 d-flex justify-content-center">
-                    <div class="profile-wrapper">
-                        <img src="img_profissionais/Debora.jpg" class="profile-img" alt="Profissional 9" onclick="openModal('modal9')">
-                    </div>
-                    <div id="modal9" class="modal" tabindex="-1">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <img src="img_profissionais/Debora.jpg" class="profile-img mb-3" alt="Profissional 9">
-                                    <br>
-                                    <img id="curriculo9" src="img_profissionais/cv/Debora.jpg" class="img-fluid rounded shadow" alt="Currículo Profissional 9"><br>
-                                    <div class="zoom-buttons">
-                                        <button class="btn btn-secondary" onclick="zoomIn('curriculo9')">Zoom +</button>
-                                        <button class="btn btn-secondary" onclick="zoomOut('curriculo9')">Zoom -</button>
-                                        <a href="https://api.whatsapp.com/send/?phone=554130936985&text&type=phone_number&app_absent=0" class="btn btn-primary mt-3" target="_blank">Agendar</a>
-                                    </div>                                       
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-            
-        </div> <!-- fim do container -->
-    </section>
-
-    </section>
-
-    <!-- Bootstrap JS + JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-        function openModal(modalId) {
-            const modal = new bootstrap.Modal(document.getElementById(modalId));
-            modal.show();
-        }
-
-        // Funções de zoom
-        function zoomIn(imgId) {
-            const img = document.getElementById(imgId);
-            const currentScale = img.style.transform.replace('scale(', '').replace(')', '') || 1;
-            const newScale = parseFloat(currentScale) + 0.1;
-            img.style.transform = `scale(${newScale})`;
-        }
-
-        function zoomOut(imgId) {
-            const img = document.getElementById(imgId);
-            const currentScale = img.style.transform.replace('scale(', '').replace(')', '') || 1;
-            const newScale = Math.max(parseFloat(currentScale) - 0.1, 0.5); // Evita que o zoom seja menor que 50%
-            img.style.transform = `scale(${newScale})`;
-        }
-    </script>
-
-</body>
+  </script>
+ </body>
 </html>

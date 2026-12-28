@@ -1,0 +1,21 @@
+NEURODIVERTIR — ARQUIVOS ATUALIZADOS
+
+Arquivos incluídos:
+- index.html
+- profissionais.html
+
+Instalação:
+1. Faça backup dos arquivos atuais no servidor.
+2. Envie estes dois arquivos para a mesma pasta onde hoje ficam index.html e profissionais.html.
+3. Não altere as pastas de imagens, CSS, JS, blog, phanton, ebook ou demais arquivos.
+
+Reutilização de ativos: os HTMLs mantêm referências relativas às imagens existentes (images/..., img_profissionais/... e img_profissionais/cv/...). Os dois logotipos foram preservados.
+
+Observações importantes:
+- O sitemap.xml não foi modificado: mantenha o atual, pois as URLs públicas existentes foram preservadas.
+- O mapa foi mantido com o link do Google Maps e o iframe sem o placeholder YOUR_API_KEY.
+- A equipe exibe os nomes derivados dos nomes dos arquivos de foto; não foram inventados cargos ou especialidades individuais. Confira a grafia/nome público de cada profissional antes de publicar.
+- Teste links, imagens e currículos no servidor após o envio.
+
+Perfis ativos encontrados no arquivo fornecido: Ana, Bianca, Michele, Amanda, Graciele Pires, Amanda Suriani, Tatiane Rosa Da Silva2, Debora
+Avaliações encontradas: 8
